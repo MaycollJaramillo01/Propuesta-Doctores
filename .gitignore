@@ -1,3 +1,4 @@
 node_modules/
 landing/salida/
 .vercel
+.env*
