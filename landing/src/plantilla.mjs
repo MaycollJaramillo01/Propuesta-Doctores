@@ -125,7 +125,7 @@ const ciudades = ({ciudades: v}) => campo('mapa', 'ciudades', v.titulo, `
   <div class="columnas">${v.parrafos.map(t => p(t)).join('')}</div>
   <div class="mapa" data-mapa>
     <div class="mapa-marco" data-ui>
-      <img class="mapa-fijo" src="media/mapa-fijo.jpg" width="1440" height="720" loading="lazy" alt="Mapa en relieve del noroeste de Honduras con la ruta por carretera entre Santa Bárbara, San Pedro Sula, El Progreso y Tela">
+      <img class="mapa-fijo" src="media/mapa-fijo.jpg" width="1440" height="720" loading="lazy" alt="Mapa del noroeste de Honduras con la ruta por carretera entre Santa Bárbara, San Pedro Sula, El Progreso y Tela">
       <div data-lienzo></div>
     </div>
     <div class="mapa-botones">

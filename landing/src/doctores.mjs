@@ -136,9 +136,9 @@ export const YENY = {
     ],
     // En el orden de la carretera; "tramo" es la fracción de la ruta en la que se llega a cada una.
     lugares: [
-      {nombre: 'Santa Bárbara', lon: -88.2353, lat: 14.9194, tramo: 0, lado: 'izquierda'},
-      {nombre: 'San Pedro Sula', lon: -88.025, lat: 15.5042, tramo: 0.5165, lado: 'izquierda'},
-      {nombre: 'El Progreso', lon: -87.7991, lat: 15.4, tramo: 0.6715, lado: 'derecha'},
+      {nombre: 'Santa Bárbara', lon: -88.2353, lat: 14.9194, tramo: 0, lado: 'derecha'},
+      {nombre: 'San Pedro Sula', lon: -88.025, lat: 15.5042, tramo: 0.5193, lado: 'izquierda'},
+      {nombre: 'El Progreso', lon: -87.7991, lat: 15.4, tramo: 0.6727, lado: 'derecha'},
       {nombre: 'Tela', lon: -87.4567, lat: 15.7744, tramo: 1, lado: 'derecha'},
     ],
   },
