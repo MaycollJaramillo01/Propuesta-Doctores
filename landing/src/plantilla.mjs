@@ -21,6 +21,9 @@ const externo = (href, texto, clase = '') =>
 const whatsapp = ({saludo}, mensaje = 'Vi la página que me prepararon y quiero conversar.') =>
   'https://wa.me/50495876851?text=' + encodeURIComponent(`Hola, soy ${saludo}. ${mensaje}`);
 
+// Varias fotos piden nombrar a su autor (CC BY): la lista va en su propia página.
+const enlaceCreditos = externo('creditos.html', 'Créditos de las fotos');
+
 const LOGO = '<span class="logo"><i aria-hidden="true"></i><span><b>Cluster</b> Media</span></span>';
 
 const campo = (color, id, titulo, dentro, clase = '') =>
@@ -181,15 +184,9 @@ const cierre = d => `
       ${externo(CASOS, 'Ver casos de éxito', 'boton claro')}
     </div>
     <p class="nota vence" data-entra>Propuesta vigente hasta el ${fecha(d)}</p>
+    <p class="nota" data-entra>${enlaceCreditos}</p>
   </div>
   <div class="cierre-retrato" data-abre>${img({...d.retrato, alt: ''})}</div>
-  <div class="pie">
-    ${LOGO}
-    <p>Retrato: ${externo(d.directorio, 'directorio médico del Hospital del Valle')}. Imágenes: ${d.creditos.map(k => {
-      const [obra, autor, url, [licencia, enlace], cambio] = CREDITOS[k];
-      return `${externo(url, esc(obra))}, ${esc(autor)}, ${enlace ? externo(enlace, licencia) : licencia}${cambio ? ` (${cambio})` : ''}`;
-    }).join('; ')}.</p>
-  </div>
 </footer>`;
 
 export function landing(d) {
@@ -225,11 +222,27 @@ export const aviso = d => documento({
       ${externo(whatsapp(d, 'Mi propuesta venció y quiero retomarla.'), 'Escribir por WhatsApp', 'boton')}
       ${externo(CASOS, 'Ver casos de éxito', 'boton claro')}
     </div>
+    <p class="nota">${enlaceCreditos}</p>
   </div>
   <div class="escena">
     <div class="escena-fondo">${img(d.fondo, '')}</div>
     ${img({...d.retrato, alt: ''}, 'class="retrato"')}
   </div>
+</main>`,
+});
+
+export const creditos = () => documento({
+  titulo: 'Créditos de las fotos | Cluster Media',
+  descripcion: 'Autores y licencias de las fotos.',
+  tema: 'entrada',
+  cuerpo: `
+<header class="cabecera entrada-cabecera">${LOGO}</header>
+<main class="creditos">
+  <h1>Créditos de las fotos</h1>
+  <ul>
+    <li>Retratos: directorio médico del Hospital del Valle</li>${Object.values(CREDITOS).map(([obra, autor, url, [licencia, enlace], cambio]) => `
+    <li>${externo(url, esc(obra))}, ${esc(autor)}, ${enlace ? externo(enlace, licencia) : licencia}${cambio ? ` (${cambio})` : ''}</li>`).join('')}
+  </ul>
 </main>`,
 });
 

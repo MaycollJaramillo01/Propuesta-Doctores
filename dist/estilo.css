@@ -242,8 +242,6 @@ h3 {font-size: var(--rotulo); line-height: 1; text-wrap: balance;}
 .cierre-texto .vence {margin-top: 1.25rem;}
 .cierre-retrato {grid-column: 1 / -1; margin-top: 2.5rem;}
 .cierre-retrato img {width: auto; max-height: 24rem; margin-inline: auto;}
-.pie {grid-column: 1 / -1; display: grid; gap: 1.5rem; margin-inline: calc(var(--m) * -1); padding: 2.5rem var(--m); background: var(--papel); color: var(--tinta); position: relative;}
-.pie p {font-size: var(--chico); line-height: 1.6;}
 
 /* Entrada del equipo */
 .entrada-cabecera {--c: var(--papel); --t: var(--tinta);}
@@ -259,6 +257,11 @@ h3 {font-size: var(--rotulo); line-height: 1; text-wrap: balance;}
 [data-tema='yeny'].puerta .escena-fondo {inset: 30% auto -6% 0; width: 62%; mix-blend-mode: multiply;}
 [data-tema='yeny'].puerta .retrato {width: auto; height: 68%; inset-inline-end: 4%;}
 .puerta:hover .retrato {scale: 1.03;}
+
+/* Créditos de las fotos */
+.creditos {padding: 1.5rem var(--m) var(--aire);}
+.creditos h1 {font-size: var(--titulo); line-height: .98;}
+.creditos ul {display: grid; gap: .75rem; max-width: 44em; margin-top: 2rem;}
 
 @media (min-width: 640px) {
   .escena {min-height: 26rem;}
@@ -345,12 +348,11 @@ h3 {font-size: var(--rotulo); line-height: 1; text-wrap: balance;}
   .filas {margin-top: 3.5rem;}
   .filas li {padding-block: 1.6rem 1.4rem;}
 
-  .cierre {grid-template-rows: 1fr auto auto;}
+  .cierre {grid-template-rows: 1fr auto;}
   .cierre h2 {grid-column: 1 / span 6; align-self: end;}
   .cierre-texto {grid-column: 1 / span 6; margin-block: 1.25rem var(--aire);}
   .cierre-retrato {grid-column: 8 / -1; grid-row: 1 / span 2; align-self: end; margin-top: 0;}
   .cierre-retrato img {max-height: 25rem;}
-  .pie {grid-template-columns: 5fr 7fr; align-items: start;}
 }
 
 /* Movimiento: la entrada solo se oculta si hay script para mostrarla. */

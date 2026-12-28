@@ -1,10 +1,10 @@
 // Genera las páginas en ../dist a partir de src/. Correr `npm install` una vez y luego `npm run build`.
 import {cpSync, mkdirSync, writeFileSync} from 'node:fs';
 import {ALEX, YENY} from './src/doctores.mjs';
-import {aviso, entrada, landing} from './src/plantilla.mjs';
+import {aviso, creditos, entrada, landing} from './src/plantilla.mjs';
 
 const DIST = '../dist';
-const paginas = {index: entrada([ALEX, YENY])};
+const paginas = {index: entrada([ALEX, YENY]), creditos: creditos()};
 for (const d of [ALEX, YENY]) {
   paginas[d.pagina] = landing(d);
   paginas[`${d.pagina}-vencida`] = aviso(d);

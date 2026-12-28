@@ -82,8 +82,6 @@ export const ALEX = {
     ],
   },
   invitacion: 'Queremos ayudarlo a hacerlo posible',
-  directorio: 'https://hospitaldelvalle.com/medicos/328',
-  creditos: ['mrsa', 'penicillium', 'coronavirus', 'agar', 'influenza', 'mpox', 'coronavirusTem', 'mpoxCelula', 'estudio'],
 };
 
 export const YENY = {
@@ -172,8 +170,6 @@ export const YENY = {
     ],
   },
   invitacion: 'Queremos ayudarla a hacerlo posible',
-  directorio: 'https://hospitaldelvalle.com/medicos/260',
-  creditos: ['mano', 'roentgen', 'manos', 'codo', 'cervical', 'cervicalFrontal', 'artrosis', 'estudio'],
 };
 
 const commons = archivo => `https://commons.wikimedia.org/wiki/File:${archivo}`;
