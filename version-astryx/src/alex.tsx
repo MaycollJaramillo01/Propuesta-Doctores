@@ -7,6 +7,7 @@ import retrato from './media/retrato-alex.webp';
 import avatar from './media/instagram-cardona.jpg';
 
 const doctor: Doctor = {
+  pagina: 'alex-cardona',
   tema: alexTheme,
   nombre: 'Dr. Alex Cardona',
   lema: 'Potenciando la visibilidad de su trayectoria médica',

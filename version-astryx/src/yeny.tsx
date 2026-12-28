@@ -6,6 +6,7 @@ import retrato from './media/retrato-yeny.webp';
 import avatar from './media/instagram-maldonado.jpg';
 
 const doctora: Doctor = {
+  pagina: 'yeny-maldonado',
   tema: yenyTheme,
   nombre: 'Dra. Yeny Maldonado',
   lema: 'Transformando el conocimiento médico en confianza, alcance y nuevas oportunidades',

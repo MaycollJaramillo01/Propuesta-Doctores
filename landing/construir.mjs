@@ -1,27 +1,21 @@
-// Exporta cada página con Astryx y la deja lista en ../dist.
-import {execFileSync} from 'node:child_process';
-import {readFileSync, writeFileSync} from 'node:fs';
+// Genera las páginas en ../dist a partir de src/. Correr `npm install` una vez y luego `npm run build`.
+import {cpSync, mkdirSync, writeFileSync} from 'node:fs';
+import {ALEX, YENY} from './src/doctores.mjs';
+import {entrada, landing} from './src/plantilla.mjs';
 
-const PAGINAS = {index: 'index', alex: 'alex-cardona', yeny: 'yeny-maldonado'};
+const DIST = '../dist';
+const paginas = {index: entrada([ALEX, YENY]), [ALEX.pagina]: landing(ALEX), [YENY.pagina]: landing(YENY)};
 
-const astryx = (...args) =>
-  execFileSync(process.execPath, ['node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs', ...args], {stdio: 'inherit'});
-
-astryx('theme', 'build', 'src/themes/yeny/yenyTheme.ts', 'src/themes/alex/alexTheme.ts');
-
-for (const [fuente, destino] of Object.entries(PAGINAS)) {
-  const salida = `salida/${destino}.html`;
-  astryx('experimental', 'export', `src/${fuente}.tsx`, '--out', salida);
-  let html = readFileSync(salida, 'utf8');
-  const cambiar = (de, a) => {
-    if (!html.includes(de)) throw new Error(`El exportador cambió: no se encontró ${de}`);
-    html = html.replace(de, () => a);
-  };
-  cambiar('<html lang="en"', '<html lang="es"'); // el exportador fija "en"
-  // El exportador deja estas etiquetas en el cuerpo; WhatsApp y los buscadores las leen de la cabecera.
-  const etiquetas = html.match(/<link rel="icon"[^>]*>|<meta name="(?:robots|description)"[^>]*>/g) ?? [];
-  if (etiquetas.length !== 3) throw new Error(`Se esperaban 3 etiquetas de cabecera y hay ${etiquetas.length}`);
-  for (const etiqueta of etiquetas) cambiar(etiqueta, '');
-  cambiar('</head>', `${etiquetas.join('')}</head>`);
-  writeFileSync(`../dist/${destino}.html`, html);
+for (const [nombre, html] of Object.entries(paginas)) {
+  if (/undefined|\[object/.test(html)) throw new Error(`Falta un dato en ${nombre}.html`);
+  if (/instagram/i.test(html)) throw new Error(`${nombre}.html menciona Instagram`);
+  writeFileSync(`${DIST}/${nombre}.html`, html);
 }
+for (const archivo of ['estilo.css', 'pagina.js', 'mapa.js', 'media']) cpSync(`src/${archivo}`, `${DIST}/${archivo}`, {recursive: true});
+
+mkdirSync(`${DIST}/maplibre`, {recursive: true});
+for (const archivo of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl-shared.mjs', 'maplibre-gl.css']) {
+  cpSync(`node_modules/maplibre-gl/dist/${archivo}`, `${DIST}/maplibre/${archivo}`);
+}
+cpSync('node_modules/maplibre-gl/LICENSE.txt', `${DIST}/maplibre/LICENSE.txt`);
+console.log(`Listo: ${Object.keys(paginas).join(', ')}`);

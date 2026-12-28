@@ -28,7 +28,11 @@ import {CIUDADES, MAPA} from './mapa';
 import estudio from './media/estudio.webp';
 import marca from './media/marca.svg';
 
+const SITIO = 'https://propuesta-doctores.vercel.app';
+
 export type Doctor = {
+  /** Nombre de la página publicada y de su imagen de vista previa. */
+  pagina: string;
   tema: ComponentProps<typeof Theme>['theme'];
   nombre: string;
   lema: string;
@@ -70,10 +74,11 @@ const s = stylex.create({
     backgroundColor: 'var(--color-background-body)',
   },
   enlaces: {display: {default: 'none', [ESCRITORIO]: 'flex'}},
-  ancla: {scrollMarginTop: 'var(--spacing-12)'},
+  ancla: {scrollMarginTop: 'var(--spacing-12)', containerType: 'inline-size'},
   relleno: {paddingInline: 'var(--orilla)', paddingBlock: 'var(--ritmo)'},
   ancho: {width: '100%', maxWidth: 1240, marginInline: 'auto'},
-  aSangre: {marginInlineEnd: 'calc(50% - 50vw)'},
+  // cqw mide la sección; vw incluiría la barra de desplazamiento y desbordaría la página.
+  aSangre: {marginInlineEnd: 'calc(50% - 50cqw)'},
   medida: {maxWidth: '62ch'},
   titular: {maxWidth: '18ch'},
   dosColumnas: {
@@ -558,10 +563,12 @@ function Pie({doctor: {instagram, creditos}}: {doctor: Doctor}) {
 }
 
 /** Idioma, tema y datos del documento que comparten todas las páginas. */
-export function Pagina({tema, titulo, descripcion, children}: {
+export function Pagina({tema, titulo, descripcion, pagina, children}: {
   tema: Doctor['tema'];
   titulo: string;
   descripcion: string;
+  /** Con ella, el enlace muestra la portada al compartirse (WhatsApp, redes). */
+  pagina?: string;
   children: ReactNode;
 }) {
   return (
@@ -571,6 +578,17 @@ export function Pagina({tema, titulo, descripcion, children}: {
         <link rel="icon" href={marca} />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="description" content={descripcion} />
+        {pagina && (
+          <>
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content={`${SITIO}/${pagina}`} />
+            <meta property="og:title" content={titulo} />
+            <meta property="og:description" content={descripcion} />
+            <meta property="og:image" content={`${SITIO}/media/vista-${pagina}.jpg`} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+          </>
+        )}
         {children}
       </Theme>
     </InternationalizationProvider>
@@ -579,7 +597,7 @@ export function Pagina({tema, titulo, descripcion, children}: {
 
 export function Landing({doctor}: {doctor: Doctor}) {
   return (
-    <Pagina tema={doctor.tema} titulo={`${doctor.nombre} | Cluster Media`} descripcion={`${doctor.lema}.`}>
+    <Pagina tema={doctor.tema} titulo={`${doctor.nombre} | Cluster Media`} descripcion={`${doctor.lema}.`} pagina={doctor.pagina}>
       <Navegacion doctor={doctor} />
       <VStack as="main">
         <Portada doctor={doctor} />
