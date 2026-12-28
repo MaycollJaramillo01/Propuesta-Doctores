@@ -1,4 +1,5 @@
 // Una sola plantilla para las dos propuestas. Cada sección es un campo de color a sangre.
+import {VENCE} from '../../middleware.js';
 import {CREDITOS} from './doctores.mjs';
 
 const SITIO = 'https://propuesta-doctores.vercel.app';
@@ -6,20 +7,19 @@ const CASOS = 'https://www.cluster.marketing/casos-de-exito';
 
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const p = (t, clase = '') => `<p${clase && ` class="${clase}"`} data-entra>${esc(t)}</p>`;
-// Letras de la línea más larga con el mejor corte en dos líneas; estilo.css calcula con eso el tamaño en el teléfono.
-const corte = t => {
-  const v = t.split(' ');
-  return Math.min(...v.map((_, i) => Math.max(v.slice(0, i + 1).join(' ').length, v.slice(i + 1).join(' ').length)));
+const h2 = t => `<h2 data-entra>${esc(t)}</h2>`;
+const fecha = ({pagina}) => {
+  const texto = new Intl.DateTimeFormat('es-HN', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(VENCE[pagina]));
+  return `<time datetime="${VENCE[pagina]}">${texto}</time>`;
 };
-const h2 = t => `<h2${t.length > 28 && t.length <= 36 ? ' class="larga"' : ''} style="--l: ${corte(t)}" data-entra>${esc(t)}</h2>`;
 const img = ({src, ancho, alto, alt = ''}, extra = 'loading="lazy"') =>
   `<img src="media/${src}" width="${ancho}" height="${alto}" alt="${esc(alt)}" ${extra}>`;
 const externo = (href, texto, clase = '') =>
   `<a href="${href}" target="_blank" rel="noopener"${clase && ` class="${clase}"`}>${texto}</a>`;
 
 // WhatsApp de Cluster Media, con el mensaje ya escrito.
-const whatsapp = ({saludo}) =>
-  'https://wa.me/50495876851?text=' + encodeURIComponent(`Hola, soy ${saludo}. Vi la página que me prepararon y quiero conversar.`);
+const whatsapp = ({saludo}, mensaje = 'Vi la página que me prepararon y quiero conversar.') =>
+  'https://wa.me/50495876851?text=' + encodeURIComponent(`Hola, soy ${saludo}. ${mensaje}`);
 
 const LOGO = '<span class="logo"><i aria-hidden="true"></i><span><b>Cluster</b> Media</span></span>';
 
@@ -66,7 +66,7 @@ const cabecera = d => `
 </header>`;
 
 const portada = d => campo('uno', 'inicio', 'Presentación', `
-  <h1><span class="linea"><span>${d.nombre[0]}</span></span> <span class="linea"><span>${d.nombre[1]}</span></span></h1>
+  <h1><span>${d.nombre.join(' ')}</span></h1>
   <div class="portada-texto">
     <p class="lema">${esc(d.lema)}</p>
     <div class="acciones">
@@ -74,6 +74,7 @@ const portada = d => campo('uno', 'inicio', 'Presentación', `
       ${externo(CASOS, 'Ver casos de éxito', 'boton claro')}
     </div>
     <p class="nota">Posicionamiento y crecimiento digital | Cluster Media</p>
+    <p class="nota vence">Propuesta vigente hasta el ${fecha(d)}</p>
   </div>
   <div class="escena">
     <div class="escena-fondo" data-deriva>${img(d.fondo, 'fetchpriority="high"')}</div>
@@ -94,8 +95,8 @@ const descubrir = ({descubrir: v}) => campo('dos', 'descubrir', v.titulo, `
 const contenido = d => {
   const {titulo, intro, piezas, cierre} = d.contenido;
   return campo('tinta', 'contenido', titulo, `
-  ${h2(titulo)}
   <div class="preguntas" data-preguntas>
+    ${h2(titulo)}
     ${p(intro, 'intro')}
     <ul>${piezas.map(([t], i) => `
       <li data-entra><button type="button" aria-pressed="${i === 0}">${esc(t)}</button></li>`).join('')}
@@ -114,8 +115,8 @@ const contenido = d => {
         </div>
       </div>
     </figure>
-  </div>
-  ${p(cierre, 'destacado cierre-contenido')}`, 'contenido');
+    ${p(cierre, 'cierre-contenido')}
+  </div>`, 'contenido');
 };
 
 const ciudades = ({ciudades: v}) => campo('mapa', 'ciudades', v.titulo, `
@@ -152,14 +153,14 @@ const identidad = ({identidad: v}) => campo('papel', 'identidad', v.titulo, `
 
 const horas = d => campo('uno', 'tres-horas', 'Solo tres horas de su tiempo al mes', `
   ${h2('Solo tres horas de su tiempo al mes')}
-  <figure class="mes" data-mes>
-    <div role="img" aria-label="Las 720 horas de un mes en cuadros, con solo tres marcadas">${'<i></i>'.repeat(720)}</div>
-    <figcaption>Las 720 horas de un mes de 30 días. Las tres marcadas son las suyas.</figcaption>
-  </figure>
   <div class="horas-texto">
     ${p(d.horas)}
     ${p('Su participación se concentrará en una jornada mensual de tres horas, mientras nosotros nos encargamos del resto del proceso creativo y operativo, en coordinación con usted.', 'destacado')}
   </div>
+  <figure class="mes" data-mes>
+    <div role="img" aria-label="Las 720 horas de un mes en cuadros, con solo tres marcadas">${'<i></i>'.repeat(720)}</div>
+    <figcaption>Las 720 horas de un mes de 30 días. Las tres marcadas son las suyas.</figcaption>
+  </figure>
   <div class="equipo">
     <h3 data-entra>Nuestro equipo se encargará de:</h3>
     <ul>${d.equipo.map(t => `<li data-entra>${esc(t)}</li>`).join('')}</ul>
@@ -176,9 +177,10 @@ const cierre = d => `
   <div class="cierre-texto">
     ${p('Su conocimiento tiene el potencial de llegar mucho más allá de su consultorio.', 'destacado')}
     <div class="acciones" data-entra>
-      ${externo(whatsapp(d), 'Escribir por WhatsApp', 'boton acento grande')}
-      ${externo(CASOS, 'Ver casos de éxito', 'boton claro grande')}
+      ${externo(whatsapp(d), 'Escribir por WhatsApp', 'boton acento')}
+      ${externo(CASOS, 'Ver casos de éxito', 'boton claro')}
     </div>
+    <p class="nota vence" data-entra>Propuesta vigente hasta el ${fecha(d)}</p>
   </div>
   <div class="cierre-retrato" data-abre>${img({...d.retrato, alt: ''})}</div>
   <div class="pie">
@@ -207,6 +209,29 @@ ${cierre(d)}`,
     guiones: '<script src="pagina.js" defer></script>',
   });
 }
+
+// Lo que ve el doctor cuando su propuesta venció (lo decide middleware.js, en el servidor).
+export const aviso = d => documento({
+  titulo: 'Propuesta vencida | Cluster Media',
+  descripcion: 'Esta propuesta ya no está vigente.',
+  tema: d.tema,
+  cuerpo: `
+<header class="cabecera" data-campo="uno">${LOGO}</header>
+<main class="campo portada aviso" data-campo="uno">
+  <h1><span>Esta propuesta venció</span></h1>
+  <div class="portada-texto">
+    <p class="lema">${esc(`${d.nombre.join(' ')}, su propuesta estuvo vigente hasta el `)}${fecha(d)}. Escríbanos y la retomamos con usted.</p>
+    <div class="acciones">
+      ${externo(whatsapp(d, 'Mi propuesta venció y quiero retomarla.'), 'Escribir por WhatsApp', 'boton')}
+      ${externo(CASOS, 'Ver casos de éxito', 'boton claro')}
+    </div>
+  </div>
+  <div class="escena">
+    <div class="escena-fondo">${img(d.fondo, '')}</div>
+    ${img({...d.retrato, alt: ''}, 'class="retrato"')}
+  </div>
+</main>`,
+});
 
 // Entrada para el equipo: un acceso a la propuesta de cada doctor.
 export function entrada(doctores) {

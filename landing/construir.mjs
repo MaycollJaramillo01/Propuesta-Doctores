@@ -1,10 +1,14 @@
 // Genera las páginas en ../dist a partir de src/. Correr `npm install` una vez y luego `npm run build`.
 import {cpSync, mkdirSync, writeFileSync} from 'node:fs';
 import {ALEX, YENY} from './src/doctores.mjs';
-import {entrada, landing} from './src/plantilla.mjs';
+import {aviso, entrada, landing} from './src/plantilla.mjs';
 
 const DIST = '../dist';
-const paginas = {index: entrada([ALEX, YENY]), [ALEX.pagina]: landing(ALEX), [YENY.pagina]: landing(YENY)};
+const paginas = {index: entrada([ALEX, YENY])};
+for (const d of [ALEX, YENY]) {
+  paginas[d.pagina] = landing(d);
+  paginas[`${d.pagina}-vencida`] = aviso(d);
+}
 
 for (const [nombre, html] of Object.entries(paginas)) {
   if (/undefined|\[object/.test(html)) throw new Error(`Falta un dato en ${nombre}.html`);

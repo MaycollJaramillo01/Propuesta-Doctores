@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node construir.mjs",
-    "vistas": "node vistas.mjs"
+    "vistas": "node vistas.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "maplibre-gl": "^6.23.1"

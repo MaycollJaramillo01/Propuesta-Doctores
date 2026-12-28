@@ -13,7 +13,7 @@ const TIPOS = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
 // Solo la portada, sin cabecera ni botones; o solo el mapa, sin marcas ni controles (van encima, en vivo).
 const RECORTE = {
   portada: `.cabecera, .campo:not(.portada), .portada .acciones {display: none !important} * {animation: none !important}
-    .portada {min-height: 631px !important} .nota {margin-top: auto !important} .escena {min-height: 0 !important}`,
+    .vence {display: none !important} .nota {margin-top: 1.25rem !important} .portada {min-height: 631px !important} .escena {min-height: 0 !important}`,
   mapa: `.cabecera, .campo:not(.ciudades), .ciudades > :not(.mapa), .mapa-botones, .maplibregl-control-container, .marca-ciudad, .mapa-fijo {display: none !important}
     .campo, .mapa {padding: 0 !important; margin: 0 !important; display: block !important} .mapa-marco {height: 720px !important; max-height: none !important} * {transition: none !important}`,
 };
